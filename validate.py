@@ -64,10 +64,22 @@ def lesson11():
           rows["disaggregated"]["ttft"] > rows["colocated"]["ttft"])
 
 
+def lesson15():
+    from lesson15 import batchlab
+    rows = batchlab.measure()
+    check("l15 continuous util > 0.7", rows["continuous-32"]["util"] > 0.7)
+    check("l15 static-32 util < 0.6", rows["static-32"]["util"] < 0.6)
+    check("l15 continuous tok/s beats static-8",
+          rows["continuous-32"]["tok_s"] > rows["static-8"]["tok_s"])
+    check("l15 continuous p95 latency lowest",
+          rows["continuous-32"]["lat_p95"] < rows["static-32"]["lat_p95"])
+
+
 def main():
     foundation()
     lesson7()
     lesson11()
+    lesson15()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
