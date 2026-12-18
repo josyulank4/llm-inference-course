@@ -1,0 +1,52 @@
+"""Course 17 validator: frozen workload + per-lesson measured checks.
+
+Run: python3 validate.py  ->  CHECKS n, FAILURES m, OVERALL: PASS/FAIL
+Checks grow by four per DEMO lesson as modules land; each pins the
+numbers the narration claims, so voice and code can never drift apart.
+"""
+import servecommon as S
+
+FAILURES = []
+CHECKS = [0]
+
+
+def check(name, cond):
+    CHECKS[0] += 1
+    if not cond:
+        FAILURES.append(name)
+        print("FAIL", name)
+
+
+def approx(a, b, tol):
+    return abs(a - b) <= tol
+
+
+def foundation():
+    check("96 windows", len(S.WINDOWS) == 96)
+    check("golden 64 held 32", len(S.GOLDEN) == 64 and len(S.HELD_BACK) == 32)
+    check("8 kinds x 12", all(
+        sum(1 for w in S.WINDOWS if w["kind"] == k) == 12 for k in S.KINDS))
+    check("fingerprint pinned",
+          S.fingerprint() ==
+          "441926c7aaf3becfec807cba9c16b3e0b0b22291ce9102ec6f4874a96aa7e275")
+    check("kv bytes/token 163840", S.KV_BYTES_PER_TOKEN == 163840)
+    naive = S.aggregate(S.GOLDEN, S.NAIVE)
+    eng = S.aggregate(S.GOLDEN, S.ENGINEERED)
+    check("naive golden SLO ~0.415", approx(naive["slo"], 0.415, 0.01))
+    check("engineered golden SLO ~0.991", approx(eng["slo"], 0.991, 0.01))
+    check("naive cost/M ~1.45", approx(naive["cost_per_m_out"], 1.45, 0.05))
+    check("engineered cost/M ~0.32", approx(eng["cost_per_m_out"], 0.32, 0.03))
+    check("engineered ttft p95 under 700ms", eng["ttft_p95"] < 700)
+    check("naive ttft p95 over 10s", naive["ttft_p95"] > 10000)
+
+
+def main():
+    foundation()
+    # per-lesson checks are appended below as DEMO modules land
+    print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
+    print("OVERALL:", "PASS" if not FAILURES else "FAIL")
+    raise SystemExit(0 if not FAILURES else 1)
+
+
+if __name__ == "__main__":
+    main()
