@@ -101,6 +101,20 @@ def lesson23():
           rows["int4"]["quality_agent"] < 0.95)
 
 
+def lesson27():
+    from lesson27 import speclab
+    rows = speclab.measure()
+    check("l27 extract speedup over 2.5x",
+          rows["extract"]["best_speedup"] > 2.5)
+    check("l27 agent speedup under 1.7x",
+          rows["agent"]["best_speedup"] < 1.7)
+    check("l27 sim matches formula at k=4",
+          approx(rows["chat"]["sim_tokens_k4"],
+                 rows["chat"]["formula_tokens_k4"], 0.05))
+    check("l27 best k grows with acceptance",
+          rows["extract"]["best_k"] >= rows["agent"]["best_k"])
+
+
 def main():
     foundation()
     lesson7()
@@ -108,6 +122,7 @@ def main():
     lesson15()
     lesson19()
     lesson23()
+    lesson27()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
