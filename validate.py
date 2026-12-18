@@ -115,6 +115,19 @@ def lesson27():
           rows["extract"]["best_k"] >= rows["agent"]["best_k"])
 
 
+def lesson31():
+    from lesson31 import parallellab
+    rows = parallellab.measure()
+    check("l31 TP4 step faster than TP1",
+          rows[4]["step_ms"] < rows[1]["step_ms"])
+    check("l31 tok/s per GPU falls with TP",
+          rows[8]["tok_s_per_gpu"] < rows[1]["tok_s_per_gpu"])
+    check("l31 PCIe TP8 slower than NVLink TP4",
+          rows[8]["step_pcie_ms"] > rows[4]["step_ms"])
+    check("l31 PP efficiency rises with microbatches",
+          rows["pp"][(4, 32)] > rows["pp"][(4, 4)])
+
+
 def main():
     foundation()
     lesson7()
@@ -123,6 +136,7 @@ def main():
     lesson19()
     lesson23()
     lesson27()
+    lesson31()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
