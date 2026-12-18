@@ -179,6 +179,17 @@ def lesson50():
           r["engineered"]["avg_gpus"] < r["naive"]["avg_gpus"])
 
 
+def lesson51():
+    from lesson51 import servestack
+    r = servestack.measure()
+    check("l51 verdict READY", r["verdict"] == "READY")
+    check("l51 held-back SLO over 0.95", r["engineered"]["slo"] > 0.95)
+    check("l51 margin over naive over 0.40",
+          r["engineered"]["slo"] - r["naive"]["slo"] > 0.40)
+    check("l51 generalisation gap under 0.02",
+          abs(r["generalisation_gap"]) < 0.02)
+
+
 def main():
     foundation()
     lesson7()
@@ -192,6 +203,7 @@ def main():
     lesson39()
     lesson43()
     lesson50()
+    lesson51()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
