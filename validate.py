@@ -88,12 +88,26 @@ def lesson19():
           kvcache.capacity_tokens() == 366210)
 
 
+def lesson23():
+    from lesson23 import quantlab
+    rows = quantlab.measure()
+    check("l23 fp8 step faster than bf16",
+          rows["fp8"]["step_ms"] < rows["bf16"]["step_ms"])
+    check("l23 int4 KV tokens over 400k",
+          rows["int4"]["kv_tokens"] > 400000)
+    check("l23 fp8 agent quality over 0.99",
+          rows["fp8"]["quality_agent"] > 0.99)
+    check("l23 int4 agent quality under 0.95",
+          rows["int4"]["quality_agent"] < 0.95)
+
+
 def main():
     foundation()
     lesson7()
     lesson11()
     lesson15()
     lesson19()
+    lesson23()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
