@@ -155,6 +155,19 @@ def lesson39():
           < rows["cpu"]["replica_minutes"])
 
 
+def lesson43():
+    from lesson43 import costtail
+    rows = costtail.measure()
+    check("l43 naive true cost over 20x routed",
+          rows[0]["true_cost_per_m"] > 20 * rows[2]["true_cost_per_m"])
+    check("l43 routed cheapest per M",
+          rows[2]["cost_per_m"] < rows[1]["cost_per_m"])
+    check("l43 goodput cost exceeds token cost",
+          rows[0]["goodput_cost"] > rows[0]["cost_per_m"])
+    check("l43 engineered SLO 0.991",
+          approx(rows[1]["slo"], 0.991, 0.01))
+
+
 def main():
     foundation()
     lesson7()
@@ -166,6 +179,7 @@ def main():
     lesson31()
     lesson35()
     lesson39()
+    lesson43()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
