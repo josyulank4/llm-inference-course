@@ -40,9 +40,20 @@ def foundation():
     check("naive ttft p95 over 10s", naive["ttft_p95"] > 10000)
 
 
+def lesson7():
+    from lesson7 import servegap
+    naive, eng = servegap.measure()
+    check("l07 naive SLO 0.415", approx(naive["slo"], 0.415, 0.01))
+    check("l07 engineered SLO 0.991", approx(eng["slo"], 0.991, 0.01))
+    check("l07 cost ratio > 4x",
+          naive["cost_per_m_out"] / eng["cost_per_m_out"] > 4)
+    check("l07 windows met 18 vs 57",
+          naive["windows_slo_met"] == 18 and eng["windows_slo_met"] == 57)
+
+
 def main():
     foundation()
-    # per-lesson checks are appended below as DEMO modules land
+    lesson7()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
