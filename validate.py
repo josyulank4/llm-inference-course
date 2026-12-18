@@ -51,9 +51,23 @@ def lesson7():
           naive["windows_slo_met"] == 18 and eng["windows_slo_met"] == 57)
 
 
+def lesson11():
+    from lesson11 import phaselab
+    rows = phaselab.measure()
+    check("l11 colocated stalls over 50ms exist",
+          rows["colocated"]["stalls_over_50ms"] >= 20)
+    check("l11 chunked p99 under 40ms",
+          rows["chunked"]["tpot_p99"] < 40)
+    check("l11 disaggregated stalls zero",
+          rows["disaggregated"]["stalls_over_50ms"] == 0)
+    check("l11 disaggregated TTFT pays transfer",
+          rows["disaggregated"]["ttft"] > rows["colocated"]["ttft"])
+
+
 def main():
     foundation()
     lesson7()
+    lesson11()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
