@@ -139,6 +139,22 @@ def lesson35():
           r["deferrable_windows"] == 16)
 
 
+def lesson39():
+    from lesson39 import scalelab
+    rows = scalelab.measure()
+    check("l39 cpu violations worst",
+          rows["cpu"]["violation_minutes"]
+          > rows["queue"]["violation_minutes"])
+    check("l39 queue violations under 20",
+          rows["queue"]["violation_minutes"] < 20)
+    check("l39 kv violations under cpu",
+          rows["kv"]["violation_minutes"]
+          < rows["cpu"]["violation_minutes"])
+    check("l39 queue cheapest of the three signals",
+          rows["queue"]["replica_minutes"]
+          < rows["cpu"]["replica_minutes"])
+
+
 def main():
     foundation()
     lesson7()
@@ -149,6 +165,7 @@ def main():
     lesson27()
     lesson31()
     lesson35()
+    lesson39()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
