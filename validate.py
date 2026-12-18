@@ -128,6 +128,17 @@ def lesson31():
           rows["pp"][(4, 32)] > rows["pp"][(4, 4)])
 
 
+def lesson35():
+    from lesson35 import routelab
+    r = routelab.measure()
+    check("l35 routed cost factor under 0.65", r["cost_factor"] < 0.65)
+    check("l35 quality retained over 0.99", r["quality"] > 0.99)
+    check("l35 extract routes cheapest",
+          r["per_kind"]["extract"][0] < r["per_kind"]["agent"][0])
+    check("l35 deferrable windows counted",
+          r["deferrable_windows"] == 16)
+
+
 def main():
     foundation()
     lesson7()
@@ -137,6 +148,7 @@ def main():
     lesson23()
     lesson27()
     lesson31()
+    lesson35()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
