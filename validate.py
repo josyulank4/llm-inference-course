@@ -168,6 +168,17 @@ def lesson43():
           approx(rows[1]["slo"], 0.991, 0.01))
 
 
+def lesson50():
+    from lesson50 import servestack
+    r = servestack.measure()
+    check("l50 stack SLO 0.991",
+          approx(r["engineered"]["slo"], 0.991, 0.01))
+    check("l50 routed cost under $0.20", r["routed_cost"] < 0.20)
+    check("l50 quality retained over 0.99", r["quality"] > 0.99)
+    check("l50 fewer GPUs than naive",
+          r["engineered"]["avg_gpus"] < r["naive"]["avg_gpus"])
+
+
 def main():
     foundation()
     lesson7()
@@ -180,6 +191,7 @@ def main():
     lesson35()
     lesson39()
     lesson43()
+    lesson50()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
