@@ -75,11 +75,25 @@ def lesson15():
           rows["continuous-32"]["lat_p95"] < rows["static-32"]["lat_p95"])
 
 
+def lesson19():
+    from lesson19 import kvcache
+    rows = kvcache.measure()
+    check("l19 contiguous admits under 60",
+          rows["contiguous"]["admitted"] < 60)
+    check("l19 paged admits over 2.5x contiguous",
+          rows["paged"]["admitted"] > 2.5 * rows["contiguous"]["admitted"])
+    check("l19 prefix beats paged",
+          rows["paged+prefix"]["admitted"] > rows["paged"]["admitted"])
+    check("l19 capacity tokens pinned",
+          kvcache.capacity_tokens() == 366210)
+
+
 def main():
     foundation()
     lesson7()
     lesson11()
     lesson15()
+    lesson19()
     print("CHECKS", CHECKS[0], "FAILURES", len(FAILURES))
     print("OVERALL:", "PASS" if not FAILURES else "FAIL")
     raise SystemExit(0 if not FAILURES else 1)
